@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<title>Loopspace – Social Media Platform</title>
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+
+<style>
+/* ===================== ROOT & RESET ===================== */
+:root {
+  --bg:#050511;
+  --accent:#ff4ecd;
+  --alt:#4ef2ff;
+  --text:#f7f7ff;
+  --muted:#8b8fb3;
+  --radius:24px;
+  --shadow:0 20px 60px rgba(0,0,0,.85);
+  --transition:220ms ease;
+}
+
+* { box-sizing:border-box; margin:0; padding:0; }
+
+html,body {
+  height:100%;
+  background:radial-gradient(circle at top left,#341a5f,#050511);
+  color:var(--text);
+  font-family:"DM Sans",system-ui;
+}
+
+body {
+  display:flex;
+  flex-direction:column;
+  overflow-x:hidden;
+}
+
+/* ===================== NAV ===================== */
+nav {
+  display:flex;
+  justify-content:space-between;
+  padding:1rem;
+  max-width:1200px;
+  margin:auto;
+}
+
+.brand {
+  display:flex;
+  align-items:center;
+  gap:.6rem;
+}
+
+.brand-mark {
+  width:32px;
+  height:32px;
+  border-radius:50%;
+  background:conic-gradient(var(--accent),var(--alt),var(--accent));
+  box-shadow:0 0 25px var(--accent);
+}
+
+.nav-cta {
+  border:none;
+  border-radius:999px;
+  padding:.55rem 1.2rem;
+  font-weight:700;
+  background:linear-gradient(120deg,var(--accent),var(--alt));
+  cursor:pointer;
+}
+
+/* ===================== HERO ===================== */
+main {
+  flex:1;
+  max-width:1200px;
+  margin:auto;
+  padding:1.2rem;
+}
+
+.hero {
+  display:grid;
+  grid-template-columns:1.1fr 1fr;
+  gap:2rem;
+}
+
+.hero-left {
+  display:flex;
+  flex-direction:column;
+  gap:1.4rem;
+}
+
+h1 {
+  font-family:"Space Grotesk";
+  font-size:clamp(2.2rem,4vw,3.2rem);
+}
+
+.highlight {
+  background:linear-gradient(120deg,var(--accent),var(--alt));
+  -webkit-background-clip:text;
+  color:transparent;
+}
+
+.hero-sub {
+  color:var(--muted);
+  max-width:520px;
+}
+
+/* ===================== DEVICE ===================== */
+.hero-right {
+  display:flex;
+  justify-content:center;
+}
+
+.device {
+  width:340px;
+  border-radius:36px;
+  padding:.6rem;
+  background:linear-gradient(180deg,var(--accent),#050511 60%);
+  box-shadow:var(--shadow);
+}
+
+.device-inner {
+  background:#050511;
+  border-radius:28px;
+  padding:.6rem;
+  display:flex;
+  flex-direction:column;
+  height:620px;
+}
+
+/* Tabs */
+.device-tabs {
+  display:flex;
+  justify-content:center;
+  gap:.3rem;
+  margin:.6rem 0;
+}
+
+.device-tab {
+  border:none;
+  padding:.3rem .7rem;
+  border-radius:999px;
+  font-size:.65rem;
+  text-transform:uppercase;
+  cursor:pointer;
+  background:#111;
+  color:var(--muted);
+}
+
+.device-tab.active {
+  background:linear-gradient(120deg,var(--accent),var(--alt));
+  color:#050511;
+}
+
+/* Sections */
+.device-section { display:none; flex:1; gap:.4rem; }
+.device-section.active { display:flex; flex-direction:column; }
+
+/* Chat row */
+.chat {
+  display:grid;
+  grid-template-columns:auto 1fr auto;
+  gap:.4rem;
+  padding:.4rem;
+  border-radius:14px;
+  background:#0d0d25;
+}
+
+.avatar {
+  width:26px;
+  height:26px;
+  border-radius:50%;
+  background:conic-gradient(var(--accent),var(--alt),var(--accent));
+}
+
+/* ===================== FEATURES ===================== */
+.panel {
+  margin-top:2rem;
+  background:#0c0c25;
+  border-radius:var(--radius);
+  padding:1rem;
+}
+
+.feature-grid {
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(140px,1fr));
+  gap:.6rem;
+}
+
+.feature {
+  position:relative;
+  padding:.6rem;
+  border-radius:18px;
+  background:#111133;
+  cursor:pointer;
+}
+
+.feature.selected {
+  background:linear-gradient(140deg,var(--accent),#111133);
+}
+
+.feature input {
+  position:absolute;
+  inset:0;
+  opacity:0;
+}
+
+/* ===================== FOOTER ===================== */
+footer {
+  padding:1rem;
+  max-width:1200px;
+  margin:auto;
+  color:var(--muted);
+  font-size:.75rem;
+}
+
+/* ===================== RESPONSIVE ===================== */
+@media(max-width:900px){
+  .hero { grid-template-columns:1fr; }
+}
+</style>
+</head>
+
+<body>
+
+<nav>
+  <div class="brand">
+    <div class="brand-mark"></div>
+    <strong>Loopspace</strong>
+  </div>
+  <button class="nav-cta">Start Customising</button>
+</nav>
+
+<main>
+<section class="hero">
+  <div class="hero-left">
+    <h1>Build your own <span class="highlight">Social Media Platform</span></h1>
+    <p class="hero-sub">
+      Loopspace blends private chats, public posts and short videos into one modern social network.
+    </p>
+  </div>
+
+  <div class="hero-right">
+    <div class="device">
+      <div class="device-inner">
+
+        <div class="device-tabs">
+          <button class="device-tab active" data-view="chats">Chats</button>
+          <button class="device-tab" data-view="feed">Feed</button>
+          <button class="device-tab" data-view="reels">Reels</button>
+        </div>
+
+        <div class="device-section active" data-section="chats">
+          <div class="chat">
+            <div class="avatar"></div>
+            <div>Design Team<br><small>You: Shipping tonight</small></div>
+            <small>Now</small>
+          </div>
+        </div>
+
+        <div class="device-section" data-section="feed">
+          <div class="chat">Feed Post Preview</div>
+        </div>
+
+        <div class="device-section" data-section="reels">
+          <div class="chat">Reel Preview</div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="panel">
+  <h3>Core Features</h3>
+  <div class="feature-grid">
+    <div class="feature selected">
+      <input type="checkbox" checked />
+      Chats
+    </div>
+    <div class="feature selected">
+      <input type="checkbox" checked />
+      Feed
+    </div>
+    <div class="feature selected">
+      <input type="checkbox" checked />
+      Reels
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  Loopspace • Social Media Platform Blueprint
+</footer>
+
+<script>
+/* ===== Tabs ===== */
+const tabs = document.querySelectorAll('.device-tab');
+const sections = document.querySelectorAll('.device-section');
+
+function setView(view){
+  tabs.forEach(t=>t.classList.toggle('active',t.dataset.view===view));
+  sections.forEach(s=>s.classList.toggle('active',s.dataset.section===view));
+}
+
+tabs.forEach(tab=>{
+  tab.addEventListener('click',()=>setView(tab.dataset.view));
+});
+
+/* ===== Feature toggles ===== */
+document.querySelectorAll('.feature').forEach(feature=>{
+  const checkbox = feature.querySelector('input');
+  feature.addEventListener('click',()=>{
+    checkbox.checked = !checkbox.checked;
+    feature.classList.toggle('selected',checkbox.checked);
+  });
+});
+</script>
+
+</body>
+</html>
